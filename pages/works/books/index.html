@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>🍄 Seungyeon Baek - books</title>
+
+  <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="artist-name" href="../../../index.html">
+      Seungyeon Baek
+    </a>
+  </header>
+
+  <!-- INDEX MENU -->
+  <nav class="index-nav" aria-label="Main navigation"></nav>
+
+
+  <!-- BOOKS -->
+  <main class="books-page">
+
+    <h1>books</h1>
+
+    <div class="books-list">
+
+    <!-- ════════════ 책 추가·수정 방법 ════════════
+         · 책 한 권 = 아래의 <article class="book"> 블록 하나예요. 순서를 바꾸려면 블록을 통째로 위아래로 옮기세요.
+         · 새 책을 추가하려면 블록을 복사해서 이미지 주소·설명을 바꾸고, 상세페이지 파일(book1.html)도 복사해 이름을 바꿔 주세요.
+         · 표지를 누르면 href에 적은 상세페이지로 이동해요.
+         · 한 권은 표지 → 내지 3장 → 캡션 순서로 아래로 이어지고, 표지들은 한 줄에 나란히 놓여요.
+         · 내지 3장은 상세페이지에 있는 내지 중 보여주고 싶은 3장을 골라 넣으면 돼요.
+         · 한 줄에 놓이는 책 수, 표지 크기, 간격은 css/style.css의 .books-list와 .book 안 변수에서 바꿔요.
+    -->
+
+    <!-- ───────── 책 블록 ───────── -->
+    <article class="book">
+
+      <!-- 표지 + 캡션 — 표지를 누르면 상세페이지로 이동 (캡션은 내지 아래에 보여요) -->
+      <figure class="book-cover">
+        <a href="georangsan.html">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/53432574/original_cd0b5da2a2365373ec625eb685fb0954.png?1795920717?bc=0" alt="georangsan 표지">
+        </a>
+        <figcaption><span><em>거랑산 (巨浪山)</em>, 2025, 몽블랑, 문켄 퓨어지에 디지털 인쇄, 27.2 x 20.8 cm, 51p</span><span><em>Georangsan (巨浪山)</em>, 2025, digital print on Mont Blanc and Munken Pure paper, 27.2 x 20.8 cm, 51 pages</span></figcaption>
+      </figure>
+
+      <!-- 내지 3장 (표지 아래) -->
+      <div class="book-inner">
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53432741/original_508af7c0c2ba135aaf14be46dfc422e3.png?1795921297?bc=0" alt="georangsan 내지 1" loading="lazy">
+        
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53432706/original_367e5e223d90df3c5da52a4455501bf2.png?1795921216?bc=0" alt="georangsan 내지 2" loading="lazy">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53432677/original_c394baa4d660fffef246e8252d0d6145.png?1795921112?bc=0" alt="georangsan 내지 3" loading="lazy">
+      </div>
+
+    </article>
+
+    <!-- ───────── 책 블록 ───────── -->
+    <article class="book">
+
+      <!-- 표지 + 캡션 — 표지를 누르면 상세페이지로 이동 (캡션은 내지 아래에 보여요) -->
+      <figure class="book-cover">
+        <a href="duicheokim.html">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442137/original_23e7ac1304143cc12f0eda44052905b1.png?1795962910?bc=0" alt="book2 표지">
+        </a>
+        <figcaption><span><em>뒤척임</em>, 2024, 머메이드지에 실크스크린, 13 x 20 cm, 18p</span><span><em>Tossing and Turning</em>, 2024, silkscreen on Mermaid paper, 13 x 20 cm, 18 pages</span></figcaption>
+      </figure>
+
+      <!-- 내지 3장 (표지 아래) -->
+      <div class="book-inner">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442945/original_40c795e15383144bd76704b00cd65f3d.jpg?1795965231?bc=0" alt="book2 내지 1" loading="lazy">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442944/original_87d201afac1b6d52e76dbeaebbb09e6b.jpg?1795965231?bc=0" loading="lazy">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442943/original_c30bf9b041e4791c7f6eefef62491f1b.jpg?1795965231?bc=0" loading="lazy">
+
+        
+
+      </div>
+
+    </article>
+
+    <!-- ───────── 책 블록 ───────── -->
+    <article class="book">
+
+      <!-- 표지 + 캡션 — 표지를 누르면 상세페이지로 이동 (캡션은 내지 아래에 보여요) -->
+      <figure class="book-cover">
+        <a href="rock,dream,home.html">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442294/original_2b0752c91ebb5b7f97a934062960ea86.jpg?1795963385?bc=0" alt="book3 표지">
+        </a>
+        <figcaption><span><em>돌, 꿈, 집</em>, 2025, OA팬시페이퍼에 디지털 인쇄, 14 x 11 cm, 22p</span><span><em>Rock, Dream, Home</em>, 2025, digital print on OA fancy paper, 14 x 11 cm, 22 pages</span></figcaption>
+      </figure>
+
+      <!-- 내지 3장 (표지 아래) -->
+      <div class="book-inner">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442357/original_2302e789327c90d367a6cef4a9d13a2f.png?1795963585?bc=0" alt="book3 내지 1" loading="lazy">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442356/original_d72ea75e79a197225e394eecb4f78dab.png?1795963585?bc=0" alt="book3 내지 2" loading="lazy">
+        
+      </div>
+
+    </article>
+
+    </div>
+
+  </main>
+
+  <script src="../../../js/main.js"></script>
+
+</body>
+</html>

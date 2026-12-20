@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>🍄 Seungyeon Baek - exhibitions</title>
+
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="artist-name" href="../../index.html">
+      Seungyeon Baek
+    </a>
+  </header>
+
+  <!-- INDEX MENU -->
+  <nav class="index-nav" aria-label="Main navigation"></nav>
+
+  <!-- EXHIBITIONS -->
+  <main class="exhibitions-page">
+
+    <h1>exhibitions</h1>
+
+    <!-- ════════════ 전시 추가·수정 방법 ════════════
+         · 왼쪽 제목 한 줄 = <li> 하나, 오른쪽 사진 한 장 = <a class="exhibition-thumb"> 하나예요.
+         · 사진은 한 줄에 3장씩 3:2 비율로 잘려서 오른쪽에 쌓이고, 누르면 그 전시 페이지로 가요.
+         · 전시를 추가하려면 <li> 줄과 사진 블록을 복사해서 제목, href(상세페이지 파일 이름), 이미지 주소를 바꾸세요.
+         · 상세페이지는 disc-o-disco.html을 복사해 이름을 바꿔 만들면 돼요.
+         · 사진에서 보여줄 부분을 바꾸려면 블록에 style="--crop-x: 300; --crop-y: 0;"처럼 쓰세요 (원본 사진 기준 px).
+         · 오른쪽 사진 영역 폭은 css/style.css의 .exhibitions-layout 안 --thumbs-width로 바꿔요.
+    -->
+
+    <div class="exhibitions-layout">
+
+      <!-- 왼쪽: 전시 제목 -->
+      <ul class="exhibitions-list">
+        <li><a href="disc-o-disco.html">《Disc O Disco》</a></li>
+        <li><a href="truehood.html">《truehood》</a></li>
+        
+      </ul>
+
+      <!-- 오른쪽: 미리보기 사진 -->
+      <div class="exhibition-thumbs">
+
+      <!-- ─────────  사진 ───────── -->
+      <a class="exhibition-thumb" href="truehood.html">
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53887652/original_cae1ab09f2d838a6df800394f03d55e5.jpg?1796474244?bc=0" alt="truehood 전시 전경 1" loading="lazy">
+      </a>
+
+
+      <a class="exhibition-thumb" href="truehood.html">
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53888021/original_0a536907d522cd1eb8e0e66597701982.png?1796476296?bc=0" alt="truehood 전시 전경 2" loading="lazy">
+      </a>
+
+     
+      <a class="exhibition-thumb" href="truehood.html">
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53915845/original_749670cdb5296fe1286eaa585ab6bde3.jpg?1796553350?bc=0" alt="truehood 전시 전경 3" loading="lazy">
+      </a>
+
+
+      <a class="exhibition-thumb" href="truehood.html">
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53889149/original_fe809ab87cf93961cd6649c5d00abf43.png?1796481020?bc=0" alt="truehood 전시 전경 4" loading="lazy">
+      </a>
+
+
+      <a class="exhibition-thumb" href="truehood.html">
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53888039/original_3a633bd8e37edc86b6f9f5022cf8afbc.png?1796476380?bc=0" alt="truehood 전시 전경 5" loading="lazy">
+      </a>
+
+
+   
+
+
+
+      <a class="exhibition-thumb" href="disc-o-disco.html">
+        <img src="" alt="Disc O Disco 전시 전경 2" loading="lazy">
+      </a>
+      <a class="exhibition-thumb" href="disc-o-disco.html">
+        <img src="" alt="Disc O Disco 전시 전경 2" loading="lazy">
+      </a>
+      <a class="exhibition-thumb" href="disc-o-disco.html">
+        <img src="" alt="Disc O Disco 전시 전경 3" loading="lazy">
+      </a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/main.js"></script>
+
+</body>
+</html>

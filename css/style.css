@@ -1,0 +1,1628 @@
+/* Seungyeon Baek — portfolio
+
+   목차 (인덱스 메뉴 순서)
+    1. 공통 기본 설정
+    2. 헤더 · 왼쪽 인덱스 메뉴
+    3. 홈 (index.html)
+    4. works 공통
+    5. works / paintings — 모아보기
+    6. works / paintings — 연도별 페이지 (2026 / 2025 / 2024)
+    7. works / books — 모아보기 · 상세페이지
+    8. texts / statement
+    9. texts / critics
+   10. texts / notes
+   11. drawings
+   12. exhibitions — 목록 · 개별 전시
+   13. cv
+   14. contact
+   15. 반응형 (노트북 → 태블릿 → 모바일, 모바일이 가장 마지막)
+*/
+/* ============================================================
+   1. 공통 기본 설정
+   ============================================================ */
+
+/* Seungyeon Baek — portfolio
+
+   목차 (인덱스 메뉴 순서)
+    1. 공통 기본 설정
+    2. 헤더 · 왼쪽 인덱스 메뉴
+    3. 홈 (index.html)
+    4. works 공통
+    5. works / paintings — 모아보기
+    6. works / paintings — 연도별 페이지 (2026 / 2025 / 2024)
+    7. works / books — 모아보기 · 상세페이지
+    8. texts / statement
+    9. texts / critics
+   10. texts / notes
+   11. drawings
+   12. exhibitions — 목록 · 개별 전시
+   13. cv
+   14. contact
+   15. 반응형 (노트북 → 태블릿 → 모바일, 모바일이 가장 마지막)
+*/
+/* ============================================================
+   1. 공통 기본 설정
+   ============================================================ */
+/* Seungyeon Baek — portfolio
+
+   목차 (인덱스 메뉴 순서)
+    1. 공통 기본 설정
+    2. 헤더 · 왼쪽 인덱스 메뉴
+    3. 홈 (index.html)
+    4. works 공통
+    5. works / paintings — 모아보기
+    6. works / paintings — 연도별 페이지 (2026 / 2025 / 2024)
+    7. works / books — 모아보기 · 상세페이지
+    8. texts / statement
+    9. texts / critics
+   10. texts / notes
+   11. drawings
+   12. exhibitions — 목록 · 개별 전시
+   13. cv
+   14. contact
+   15. 반응형 (노트북 → 태블릿 → 모바일, 모바일이 가장 마지막)
+*/
+/* ============================================================
+   1. 공통 기본 설정
+   ============================================================ */
+/* 기본 설정 */
+:root {
+  --page-padding: 24px;
+  --font-size: 12px;
+  --line-height: 1.55;
+  --text: #111;
+  --background: #fff;
+  --reading-width: 600px;   /* 본문 글 폭 (critics, notes 공통) */
+  --content-indent: 20px;   /* 페이지 제목 아래 내용의 들여쓰기 (contact, cv, exhibitions 공통) */
+  --caption-color: #4d4d4d;    /* 캡션 글씨색: 본문보다 아주 살짝 옅은 회색 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* 캡션: 옅은 회색, 한글 줄 아래에 영문 줄 (HTML에서 <span>한글</span><span>영문</span>) */
+figcaption {
+  color: var(--caption-color);
+}
+
+figcaption span {
+  display: block;
+}
+
+/* 캡션의 제목 부분 (HTML에서 <em>제목</em>으로 감싼 곳): 기울임 + 굵게 */
+figcaption em {
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* ============================================================
+   2. 헤더 · 왼쪽 인덱스 메뉴
+   ============================================================ */
+
+/* ============================================================
+   2. 헤더 · 왼쪽 인덱스 메뉴
+   ============================================================ */
+/* ============================================================
+   2. 헤더 · 왼쪽 인덱스 메뉴
+   ============================================================ */
+/* 상단 헤더 */
+.site-header {
+  position: fixed;
+  top: var(--page-padding);
+  left: var(--page-padding);
+  right: var(--page-padding);
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.site-header a {
+  pointer-events: auto;
+}
+
+.artist-name,
+.contact-link {
+  display: inline-block;
+}
+
+/* 왼쪽 인덱스 메뉴 */
+.index-nav {
+  position: fixed;
+  top: 85px;
+  left: var(--page-padding);
+  z-index: 20;
+  width: 150px;
+}
+
+.index-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.index-nav li {
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin-bottom: 2px;
+}
+
+/* works, texts 버튼 */
+.nav-toggle {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggle-mark {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nav-toggle:hover .toggle-mark {
+  opacity: 1;
+}
+
+/* works, texts 하위 메뉴 */
+.submenu {
+  display: none;
+  padding: 5px 0 7px 12px !important;
+}
+
+/* works, texts에 마우스를 올리면 열림 */
+.nav-item:hover > .submenu,
+.nav-item:focus-within > .submenu {
+  display: block;
+}
+
+.submenu > li {
+  position: relative;
+  margin-bottom: 3px;
+}
+
+/* paintings, books, videos 연도 목록 */
+.year-list {
+  display: none;
+  position: static;
+  padding: 3px 0 4px 24px !important;
+  margin: 0;
+}
+
+/* paintings, books, videos에 호버하면 연도 표시 */
+.submenu > li.year-open > .year-list {
+  display: block;
+}
+
+/* 지금 보고 있는 페이지 표시 (호버했을 때와 같은 굵기) */
+.index-nav a.is-current {
+  font-weight: bold;
+}
+
+/* 메뉴에 마우스를 올렸을 때 */
+.index-nav a:hover,
+.nav-toggle:hover {
+  opacity: 1;
+  font-weight: bold;
+}
+
+.contact-item {
+  margin-top: 18px !important;
+}
+
+/* works와 texts의 하위 메뉴 앞에 점 추가 */
+#works-submenu > li > a::before,
+#texts-submenu > li > a::before {
+  content: "·";
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* 연도 앞에 하이픈 추가 */
+.year-list > li > a::before {
+  content: "-";
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* ============================================================
+   3. 홈 (index.html)
+   ============================================================ */
+
+/* ============================================================
+   3. 홈 (index.html)
+   ============================================================ */
+/* ============================================================
+   3. 홈 (index.html)
+   ============================================================ */
+/* 홈 화면 */
+.home {
+  min-height: 100vh;
+  padding: 90px 24px 60px 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 대표 작품 전체: 화면 중앙 정렬 */
+.featured-work {
+  width: min(48vw, 900px);
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  left: var(--featured-shift, 100px);   /* 가운데에서 오른쪽으로 옮기는 정도. 0이면 가운데 */
+}
+
+/* 작품 이미지 */
+.featured-work img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 캡션: 이미지 오른쪽 끝 기준 */
+.featured-work figcaption {
+  position: static;
+  width: 100%;
+  margin-top: 6px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* 캡션 각 줄 오른쪽 정렬 */
+.featured-work figcaption span {
+  display: block;
+  text-align: right;
+}
+
+/* ============================================================
+   4. works 공통
+   ============================================================ */
+
+/* ============================================================
+   4. works 공통
+   ============================================================ */
+/* ============================================================
+   4. works 공통
+   ============================================================ */
+/* PAINTINGS / BOOKS 연도별 섹션 */
+.work-year-section {
+  margin-bottom: 50px;
+}
+
+.work-year-section h2 {
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+
+/* ============================================================
+   5. works / paintings — 모아보기
+   ============================================================ */
+
+/* ============================================================
+   5. works / paintings — 모아보기
+   ============================================================ */
+/* ============================================================
+   5. works / paintings — 모아보기
+   ============================================================ */
+/* ===== PAINTINGS 모아보기 페이지 (paintings.html) =====
+   - .work         : 작은 작품 한 칸 (격자 한 칸을 차지)
+   - .feature-row  : 한 줄을 사진으로 가득 채우는 큰 작품 줄
+   - .work-empty   : 빈 칸 (배치를 비울 때)
+   칸 수·간격은 아래 .paintings-grid의 --columns, --gap-x, --gap-y로 바꿔요. */
+.paintings-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+.paintings-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 60px;
+}
+
+/* 전체 격자 */
+.paintings-grid {
+  --columns: 3;               /* 한 줄에 들어가는 작은 작품 수 (모바일 2) */
+  --gap-x: 28px;              /* 가로 간격 */
+  --gap-y: 110px;             /* 세로 간격 (마우스를 올렸을 때 나오는 캡션 자리 포함) */
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gap-x);
+  row-gap: var(--gap-y);
+  align-items: start;         /* 윗줄 정렬 */
+  --thumb-width: 50%;         /* 작은 작품 크기 (칸 폭 기준). 50%면 칸의 절반, 100%면 칸 가득 */
+}
+
+/* 작은 작품 한 칸: 모두 5:4(가로 5 : 세로 4) 비율로 잘려요. 어느 부분을 보여줄지는 --crop-x, --crop-y(원본 사진 기준 px)로 정해요 */
+.work {
+  position: relative;
+  margin: 0;
+  width: var(--thumb-width, 50%);
+}
+
+.work a {
+  display: block;            /* 누르면 해당 연도 페이지로 이동 */
+}
+
+.work img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;     /* 가로 5 : 세로 4 */
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 50%;    /* --crop-x/--crop-y를 쓰면 main.js가 px 단위로 바꿔 줘요 */
+}
+
+/* 작은 작품 설명: 마우스를 올렸을 때만 사진 바로 아래에 보여요 */
+.work figcaption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max(100%, 240px);   /* 사진보다 좁아지지 않게, 최소 240px */
+  z-index: 5;
+  padding-top: 8px;
+  background: var(--background);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.work:hover figcaption {
+  opacity: 1;
+}
+
+/* 빈 칸 */
+.work-empty {
+  min-height: 1px;
+}
+
+/* 큰 작품 줄: 격자 한 줄 전체를 사용해요 */
+.feature-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-x);
+}
+
+/* 사진이 여러 장이어도 높이가 같아져서 줄이 사진으로 가득 차요
+   (--ratio는 main.js가 사진의 가로/세로 비율로 자동 설정해요) */
+.feature-row > figure {
+  flex: var(--ratio, 1) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.feature-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.feature-row figcaption {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* ============================================================
+   6. works / paintings — 연도별 페이지 (2026 / 2025 / 2024)
+   ============================================================ */
+
+/* ============================================================
+   6. works / paintings — 연도별 페이지 (2026 / 2025 / 2024)
+   ============================================================ */
+/* ============================================================
+   6. works / paintings — 연도별 페이지 (2026 / 2025 / 2024)
+   ============================================================ */
+/* PAINTINGS 연도별 페이지 */
+.paintings-year-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+/* 페이지 제목 */
+.paintings-year-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 60px;
+}
+
+/* 작품을 세로로 한 점씩 배치 */
+.paintings-year-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 400px;
+}
+
+/* 이미지와 캡션을 하나로 묶는 블록 */
+.painting-block {
+  width: min(var(--art-width, 500px), 100%);
+  margin: 0;
+  margin-bottom: 100px;
+}
+
+/* 이미지 칸: 위에서부터 그림 → (스크롤바) → 캡션 순서예요.
+   --art-width가 블록 폭보다 크면 이 칸 안에서만 좌우로 스크롤돼요. */
+.painting-scroll {
+  overflow-x: auto;
+}
+
+/* 작품 이미지: --art-width 그대로의 크기 */
+.painting-scroll img {
+  display: block;
+  width: var(--art-width, 500px);
+  max-width: none;
+  height: auto;
+  -webkit-user-drag: none;
+}
+
+/* 스크롤 칸 없이 쓴 블록도 그대로 동작해요 */
+.painting-block > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 이미지 칸이 스크롤될 때: 손 모양 커서, 끌기 (main.js가 is-scrollable을 붙여요) */
+.painting-scroll.is-scrollable {
+  cursor: grab;
+}
+
+.painting-scroll.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* 이미지 오른쪽 끝 기준 캡션 */
+.painting-block figcaption {
+  width: 100%;
+  margin-top: 8px;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* 클로즈업(디테일) 작은 사진들: 캡션 아래 한 줄. 누르면 화면에 크게 나타나요 */
+.painting-details {
+  --detail-height: 100px;       /* 작은 사진 높이 */
+
+  display: flex;
+  justify-content: flex-end;   /* 캡션처럼 오른쪽 끝에 맞춰요 */
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.painting-detail {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.painting-detail img {
+  display: block;
+  height: var(--detail-height);
+  width: auto;
+}
+
+.painting-detail:hover img {
+  opacity: 0.75;
+}
+
+/* 크게 보기 (main.js가 만들어요) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-image {
+  display: block;
+  max-width: min(88vw, 1600px);
+  max-height: 84vh;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  padding: 12px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lightbox button:hover {
+  font-weight: 700;
+}
+
+.lightbox-close {
+  top: 16px;
+  right: 24px;
+}
+
+.lightbox-prev {
+  left: 24px;
+  top: 50%;
+}
+
+.lightbox-next {
+  right: 24px;
+  top: 50%;
+}
+
+.lightbox-count {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--caption-color);
+}
+
+/* ============================================================
+   7. works / books — 모아보기 · 상세페이지
+   ============================================================ */
+
+/* ============================================================
+   7. works / books — 모아보기 · 상세페이지
+   ============================================================ */
+/* ============================================================
+   7. works / books — 모아보기 · 상세페이지
+   ============================================================ */
+/* ===== BOOKS (books.html, book1~3.html) =====
+   - .book            : 모아보기 페이지의 책 한 권 (표지 → 내지 → 캡션 순서로 세로 배치)
+   - .book-detail-*   : 상세페이지 (표지 → 내지 → 설명)
+   크기·간격은 .book 안의 변수로 바꿔요. */
+/* ---- 모아보기 ----
+   책 한 권 = 표지 → 내지 3장 → 캡션 (위에서 아래로).
+   표지들은 한 줄에 --books-per-row권씩 나란히 놓이고, 줄이 바뀌면 같은 순서가 반복돼요. */
+.books-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+.books-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 60px;
+}
+
+.books-list {
+  --books-per-row: 3;       /* 한 줄에 놓이는 책 수 */
+  --books-gap-x: 10px;      /* 책과 책 사이 가로 간격 */
+  --books-gap-y: 120px;     /* 줄과 줄 사이 세로 간격 */
+  --inner-gap: 8px;         /* 내지 사이 간격 */
+
+  display: grid;
+  grid-template-columns: repeat(var(--books-per-row), minmax(0, 1fr));
+  column-gap: var(--books-gap-x);
+  align-items: start;
+  margin-bottom: calc(-1 * var(--books-gap-y));   /* 마지막 줄 아래 여백 상쇄 */
+}
+
+/* 책 한 권: 표지 / 내지 / 캡션이 세 줄을 차지해요.
+   같은 줄의 책끼리 표지 아랫선, 내지 윗선, 캡션 윗선이 맞춰져요. */
+.book {--cover-width: 90%;       /* 표지 폭 (칸 폭 기준) */
+
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* 표지 칸을 풀어서 표지와 캡션이 .book의 줄에 바로 놓이게 해요 */
+.book-cover {
+  display: contents;
+}
+
+.book-cover a {
+  grid-row: 1;
+  display: block;
+  width: var(--cover-width);
+  align-self: end;           /* 표지 아랫선을 맞춰요 */
+}
+
+.book-cover img {
+  display: block;
+  width: 90%;
+  height: auto;
+}
+
+.book-cover figcaption,
+.book-detail-cover figcaption {
+  margin-top: 8px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* 모아보기에서는 캡션이 내지 아래(세 번째 줄)에 와요 */
+.book-cover figcaption {
+  grid-row: 3;
+  margin: 50px 0 var(--books-gap-y);
+}
+
+/* 내지 3장: 원본 비율 그대로, 표지 아래 한 줄 */
+.book-inner {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--inner-gap);
+  align-items: start;
+  margin: 10px 0 0;
+  width: calc(var(--cover-width)*0.8);  
+}
+
+.book-inner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- 상세페이지 ---- */
+.book-detail-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+.book-detail-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 60px;
+}
+
+.book-detail {
+  width: min(760px, calc(100% - var(--content-indent)));  /* 표지·내지 전체 폭 */
+  margin-left: var(--content-indent);                  /* books 제목 아래 내용 들여쓰기 */
+}
+
+.book-detail-cover {
+  margin: 0 0 60px;
+}
+
+.book-detail-cover img {
+  display: block;
+  width: 70%;
+  height: auto;
+}
+
+/* 내지: 3칸 격자, 원본 비율 그대로 아래로 스크롤 */
+.book-pages {
+  --inner-gap: 8px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--inner-gap);
+  align-items: start;
+}
+
+.book-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 작품 설명 */
+.book-info {
+  max-width: 460px;
+  margin-top: 80px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+.book-info h2 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 24px;
+}
+
+.book-info p {
+  margin: 0 0 20px;
+}
+
+/* ============================================================
+   8. texts / statement
+   ============================================================ */
+
+/* ============================================================
+   8. texts / statement
+   ============================================================ */
+/* ============================================================
+   8. texts / statement
+   ============================================================ */
+/* STATEMENT 페이지 */
+.statement-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+  max-width: 1000px;
+}
+
+/* statement 제목 */
+.statement-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 48px;
+}
+
+/* 작가노트 본문 */
+.statement-content {
+  max-width: 460px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+/* 문단 간격 */
+.statement-content p {
+  margin: 0 0 20px;
+}
+
+/* STATEMENT 작가노트 제목 */
+.statement-page h2 {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* STATEMENT 작성 날짜 */
+.statement-content .statement-date {
+  font-size: 10px;
+  font-weight: 400;
+  color: #999;
+  text-align: right;
+  margin-top: 50px;
+}
+
+/* 영어 번역: 한글 본문 바로 아래, 큰 간격을 두고 이어져요 (statement, critics 공통).
+   간격은 --translation-gap으로 바꿔요. */
+.translation {
+  margin-top: var(--translation-gap, 140px);
+}
+
+.translation p:not([class]) {
+  margin: 0 0 20px;
+}
+
+.translation-title {
+  margin: 0 0 24px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   9. texts / critics
+   ============================================================ */
+
+/* ============================================================
+   9. texts / critics
+   ============================================================ */
+/* ============================================================
+   9. texts / critics
+   ============================================================ */
+/* CRITICS 페이지 */
+.critics-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+/* critics 제목 */
+.critics-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 48px;
+}
+
+/* 제목 목록(왼쪽) + 본문(오른쪽) */
+.critics-layout {
+  --titles-width: 320px;   /* 제목 칸 폭. 제목이 길면 키우세요 */
+  --titles-gap: 60px;      /* 제목과 본문 사이 간격 */
+}
+
+.critics-layout.is-ready {
+  display: grid;
+  grid-template-columns: var(--titles-width) minmax(0, 1fr);
+  column-gap: var(--titles-gap);
+  align-items: start;
+}
+
+/* 제목 목록 */
+.critics-list {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;         /* 본문이 길어도 제목이 따라와요 */
+  top: 120px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.critics-list li {
+  margin: 0 0 14px;
+}
+
+/* 제목 한 줄: 기울임, 호버·열림 상태에서 굵게 */
+.critics-title {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.critics-title:hover,
+.critics-title[aria-expanded="true"] {
+  font-weight: 700;
+}
+
+/* 비평문 한 편 (JS가 켜지면 열린 글만 오른쪽에 보여요) */
+.critic {
+  margin-bottom: 100px;
+}
+
+.critics-layout.is-ready .critic {
+  grid-column: 2;
+  grid-row: 1;
+  margin-bottom: 0;
+  animation: critic-in 0.25s ease;
+}
+
+@keyframes critic-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 목록에 제목이 이미 있어서 본문 위 제목은 숨겨요 */
+.critics-layout.is-ready .critic-title {
+  display: none;
+}
+
+/* JS 없이 볼 때의 제목 */
+.critic-title {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* 비평문 본문 */
+.critic-text {
+  max-width: var(--reading-width);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+/* 문단 간격 */
+.critic-text p {
+  margin: 0 0 20px;
+}
+
+/* 작성자 및 작성 날짜 */
+.critics-credit {
+  font-size: 10px;
+  font-weight: 400;
+  color: #999;
+  text-align: right;
+  margin: 32px 0 0 !important;
+}
+
+/* ============================================================
+   10. texts / notes
+   ============================================================ */
+
+/* ============================================================
+   10. texts / notes
+   ============================================================ */
+/* ============================================================
+   10. texts / notes
+   ============================================================ */
+/* NOTES 페이지 */
+.notes-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+/* 페이지 제목 */
+.notes-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 60px;
+}
+
+/* 노트 블록들을 세로로 배치 */
+.notes-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 100px;
+}
+
+/* 개별 노트 블록 */
+.note-block {
+  width: min(var(--note-width, var(--reading-width)), 100%);  /* 기본은 critics와 같은 폭. 블록마다 style="--note-width: 500px"로 따로 정할 수 있어요 */
+  margin: 0;
+}
+
+/* 카테고리 */
+.note-category {
+  font-size: 10px;
+  font-weight: 400;
+  color: #999;
+  margin: 0 0 12px;
+}
+
+/* 텍스트 제목 */
+.note-title {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+/* 작성 날짜 */
+.note-date {
+  font-size: 10px;
+  font-weight: 400;
+  color: #999;
+  margin: 0 0 30px;
+}
+
+/* 본문 */
+.note-content {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+/* 본문 문단 간격 */
+.note-content p {
+  margin: 0 0 40px;
+}
+
+/* 마지막 문단 아래 여백 제거 */
+.note-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   11. drawings
+   ============================================================ */
+
+/* ============================================================
+   11. drawings
+   ============================================================ */
+/* ============================================================
+   11. drawings
+   ============================================================ */
+/* DRAWINGS 페이지 */
+.drawings-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+/* 페이지 제목 */
+.drawings-page h1 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 60px;
+}
+
+/* 작품들을 세로로 배치 */
+.drawings-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 100px;
+}
+
+/* 이미지 + 캡션을 하나의 블록으로 */
+.drawing-block {
+  width: min(var(--art-width, 500px), 100%);
+  margin: 0;
+}
+
+/* 이미지 */
+.drawing-block img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 캡션 */
+.drawing-block figcaption {
+  width: 100%;
+  margin-top: 8px;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* ============================================================
+   12. exhibitions — 목록 · 개별 전시
+   ============================================================ */
+
+/* ============================================================
+   12. exhibitions — 목록 · 개별 전시
+   ============================================================ */
+/* ============================================================
+   12. exhibitions — 목록 · 개별 전시
+   ============================================================ */
+/* EXHIBITIONS 페이지 (목록): 왼쪽에 전시 제목, 오른쪽에 미리보기 사진 */
+.exhibitions-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+.exhibitions-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 48px;
+}
+
+.exhibitions-layout {
+  --thumbs-width: 58%;       /* 오른쪽 사진 영역 폭 */
+  --thumbs-gap: 12px;        /* 사진 사이 간격 */
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--thumbs-width);
+  column-gap: 60px;
+  align-items: start;
+  --thumbs-shift: 80px;      /* 미리보기 사진을 오른쪽 끝에서 왼쪽으로 옮기는 정도 */
+}
+
+/* 전시 제목: 기울어진 한 줄, 호버하면 굵게 
+   사진이 길게 스크롤돼도 제목은 따라와요. */
+.exhibitions-list {
+  position: sticky;
+  top: 120px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.exhibitions-list li {
+  margin: 0 0 14px;
+}
+
+.exhibitions-list a {
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.exhibitions-list a:hover {
+  font-weight: 700;
+}
+
+/* 오른쪽 미리보기: 한 줄에 3장, 가로 3 : 세로 2 */
+.exhibition-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--thumbs-gap);
+  position: relative;
+  left: calc(-1 * var(--thumbs-shift, 80px));
+}
+
+.exhibition-thumb {
+  display: block;
+}
+
+.exhibition-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* EXHIBITIONS 개별 전시 페이지: 전시 전경 사진이 위에서 아래로 스크롤돼요 */
+.exhibition-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+.exhibition-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 24px;
+}
+
+/* 전시 제목, 연도, 장소 */
+.exhibition-info {
+  margin: 0 0 60px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* 사진들을 세로로 배치 */
+.exhibition-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 100px;
+}
+
+/* 사진 + (선택) 설명을 하나의 블록으로 */
+.exhibition-view {
+  width: min(var(--art-width, 900px), 100%);
+  margin: 0;
+}
+
+.exhibition-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.exhibition-view figcaption {
+  width: 100%;
+  margin-top: 8px;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* ============================================================
+   13. cv
+   ============================================================ */
+
+/* ============================================================
+   13. cv
+   ============================================================ */
+/* ============================================================
+   13. cv
+   ============================================================ */
+/* CV 페이지 */
+.cv-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+  max-width: 900px;
+}
+
+.cv-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 48px;
+}
+
+.cv-section {
+  margin-bottom: 80px;
+  padding-left: var(--content-indent);
+}
+
+.cv-section h2 {
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.cv-entry {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 8px;
+  margin: 18px 18px 18px 36px;   /* 왼쪽 36px: 연도 들여쓰기 (기존 18px의 2배) */
+}
+
+/* CV 작가 기본 정보 */
+.cv-profile {
+  margin-bottom: 110px;       /* 출생·거주 줄 ↔ Education 간격 */
+  padding-left: var(--content-indent);
+}
+
+/* 전시 줄을 누르면 해당 전시 페이지로 이동 */
+.cv-entry a:hover {
+  text-decoration: underline;
+}
+
+/* 작가 이름 */
+.cv-name {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 4px;          /* 이름 ↔ 영문 이름 간격 (좁게) */
+}
+
+/* 영문 이름: 이름 바로 아랫줄 */
+.cv-name-en {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 4px;         /* 영문 이름 ↔ 출생·거주 간격 (위보다 조금 넓게) */
+}
+
+/* 출생연도 및 거주지 */
+.cv-birth {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 40px 0 0;         /* 위(영문 이름)와의 간격. 들여쓰기 없음 */
+}
+
+/* ============================================================
+   14. contact
+   ============================================================ */
+
+/* ============================================================
+   14. contact
+   ============================================================ */
+/* ============================================================
+   14. contact
+   ============================================================ */
+/* Contact page — 다른 페이지(cv 등)와 같은 위쪽 정렬 */
+.contact-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+.contact-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 48px;
+  margin-top: 150px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 항목 이름 | 내용 가로 배치 */
+.contact-entry {
+  display: grid;
+  grid-template-columns: 80px 8px auto;
+  column-gap: 10px;
+  align-items: baseline;
+  padding-left: var(--content-indent);
+}
+
+/* 왼쪽 항목 이름 오른쪽 정렬 */
+.contact-label {
+  text-align: right;
+}
+
+/* 구분선 */
+.contact-divider {
+  text-align: center;
+}
+
+/* 이메일은 일반 텍스트 */
+.contact-entry .email-address {
+  text-decoration: none;
+}
+
+/* 인스타그램 아이디 호버 */
+.contact-entry a:hover {
+  text-decoration: underline;
+}
+
+.contact-entry a[href*="instagram.com"]:hover {
+  color: #0000FF;
+}
+
+/* ============================================================
+   15. 반응형 (노트북 → 태블릿 → 모바일, 모바일이 가장 마지막)
+   ============================================================ */
+
+/* ---------- 데스크톱 전용 (701px 이상): 지금 보고 있는 페이지의 메뉴 펼침 ---------- */
+@media (min-width: 701px) {
+  /* 헤더 · 왼쪽 인덱스 메뉴 */
+  /* 헤더 · 왼쪽 인덱스 메뉴 */
+  /* 헤더 · 왼쪽 인덱스 메뉴 */
+  .nav-item.is-open > .submenu {
+          display: block;
+        }
+
+  .submenu > li.is-open > .year-list {
+          display: block;
+        }
+}
+
+/* ---------- 노트북·태블릿 (1100px 이하) ---------- */
+@media (max-width: 1100px) {
+  /* works / books — 모아보기 · 상세페이지 */
+  /* works / books — 모아보기 · 상세페이지 */
+  /* works / books — 모아보기 · 상세페이지 */
+  .books-list {
+          --books-per-row: 2;
+        }
+}
+
+/* ---------- 좁은 창 (900px 이하) ---------- */
+@media (max-width: 900px) {
+  /* texts / critics */
+  /* texts / critics */
+  /* texts / critics */
+  .critics-layout.is-ready {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: 32px;
+        }
+
+  .critics-list {
+          position: static;
+        }
+
+  .critics-layout.is-ready .critic {
+          grid-column: 1;
+          grid-row: 2;
+        }
+
+  /* exhibitions — 목록 · 개별 전시 */
+  /* exhibitions — 목록 · 개별 전시 */
+  .exhibitions-layout {
+        --thumbs-shift: 0px;      /* 좁은 화면에서는 위아래로 쌓이니 옮기지 않아요 */
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 40px;
+      }
+
+  .exhibitions-list {
+        position: static;
+      }
+}
+
+/* ---------- 모바일 (700px 이하) ---------- */
+@media (max-width: 700px) {
+  /* 공통 기본 설정 */
+  /* 공통 기본 설정 */
+  /* 공통 기본 설정 */
+  :root {
+          --page-padding: 16px;
+          --font-size: 12px;
+        }
+
+  /* 헤더 · 왼쪽 인덱스 메뉴 */
+  /* 헤더 · 왼쪽 인덱스 메뉴 */
+  /* 헤더 · 왼쪽 인덱스 메뉴 */
+  .index-nav {
+          top: 62px;
+          width: 125px;
+        }
+
+  /* 홈 (index.html) */
+  /* 홈 (index.html) */
+  /* 홈 (index.html) */
+  .home {
+          padding: 150px 16px 100px;
+          align-items: flex-start;
+        }
+
+  .featured-work {
+          width: 100%;
+          margin-top: 8vh;
+        }
+
+  .featured-work figcaption {
+          position: static;
+          margin-top: 10px;
+          align-items: flex-end;
+          width: 100%;
+        }
+
+  .featured-work {
+        left: 0;
+      }
+
+  /* works / paintings — 모아보기 */
+  /* works / paintings — 모아보기 */
+  /* works / paintings — 모아보기 */
+  .paintings-page {
+          padding: 150px 16px 80px;
+        }
+
+  .paintings-grid {
+          --columns: 2;
+          --gap-x: 16px;
+          --gap-y: 100px;
+        }
+
+  /* 큰 작품 줄은 사진을 위아래로 쌓아요 */
+  .feature-row {
+          flex-direction: column;
+          gap: 40px;
+        }
+
+  .feature-row > figure {
+          flex: none;
+          width: 100%;
+        }
+
+  /* works / paintings — 연도별 페이지 (2026 / 2025 / 2024) */
+  /* works / paintings — 연도별 페이지 (2026 / 2025 / 2024) */
+  /* works / paintings — 연도별 페이지 (2026 / 2025 / 2024) */
+  .paintings-year-page {
+          padding: 150px 16px 80px;
+        }
+
+  .paintings-year-gallery {
+          gap: 70px;
+        }
+
+  /* 모바일에서는 화면 폭에 맞춰 줄어들어요 */
+  .painting-scroll {
+          overflow: visible;
+        }
+
+  .painting-scroll img {
+          width: 100%;
+        }
+
+  .lightbox-prev {
+        left: 4px;
+      }
+
+  .lightbox-next {
+        right: 4px;
+      }
+
+  /* works / books — 모아보기 · 상세페이지 */
+  /* works / books — 모아보기 · 상세페이지 */
+  /* works / books — 모아보기 · 상세페이지 */
+  .books-page,
+        .book-detail-page {
+          padding: 150px 16px 80px;
+        }
+
+  .books-list {
+          --books-per-row: 1;
+          --books-gap-y: 90px;
+        }
+
+  /* texts / statement */
+  /* texts / statement */
+  /* texts / statement */
+  .statement-page {
+          padding: 150px 16px 80px;
+        }
+
+  .statement-content {
+          max-width: 100%;
+        }
+
+  /* texts / critics */
+  /* texts / critics */
+  /* texts / critics */
+  .critics-page {
+          padding: 150px 16px 80px;
+        }
+
+  /* texts / notes */
+  /* texts / notes */
+  /* texts / notes */
+  .notes-page {
+          padding: 150px 16px 80px;
+        }
+
+  .notes-gallery {
+          gap: 70px;
+        }
+
+  /* drawings */
+  /* drawings */
+  /* drawings */
+  .drawings-page {
+          padding: 150px 16px 80px;
+        }
+
+  .drawings-gallery {
+          gap: 70px;
+        }
+
+  /* exhibitions — 목록 · 개별 전시 */
+  /* exhibitions — 목록 · 개별 전시 */
+  /* exhibitions — 목록 · 개별 전시 */
+  .exhibitions-page,
+        .exhibition-page {
+          padding: 150px 16px 80px;
+        }
+
+  .exhibition-gallery {
+          gap: 70px;
+        }
+
+  .exhibition-thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+  /* cv */
+  /* cv */
+  /* cv */
+  .cv-page {
+          padding: 150px 16px 80px;
+        }
+
+  /* contact */
+  /* contact */
+  /* contact */
+  .contact-page {
+          padding: 150px 16px 80px;
+        }
+}
