@@ -143,6 +143,39 @@ if (nav) {
   nav.innerHTML = `<ul>${MENU.map(renderItem).join("")}</ul>`;
 }
 
+/* ───────── 모바일 햄버거 메뉴 ─────────
+   화면이 좁을 때(700px 이하)는 인덱스 메뉴가 숨어 있다가, 오른쪽 위 세 줄 버튼을 누르면 나타나요.
+   (버튼 모양과 위치는 style.css의 .menu-toggle, 모바일 부분에서 바꿔요.) */
+const siteHeader = document.querySelector(".site-header");
+
+if (nav && siteHeader) {
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "menu-toggle";
+  toggle.setAttribute("aria-label", "메뉴 열기");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "main-nav");
+  toggle.innerHTML = "<span></span><span></span><span></span>";
+  nav.id = "main-nav";
+  siteHeader.appendChild(toggle);
+
+  const setMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  };
+
+  toggle.addEventListener("click", () =>
+    setMenu(!document.body.classList.contains("menu-open"))
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenu(false);
+  });
+  // 창을 넓히면 메뉴 상태를 초기화
+  window.matchMedia("(min-width: 701px)").addEventListener("change", () => setMenu(false));
+}
+
+
 /* ───────── 하위 메뉴 호버 동작 ───────── */
 
 document.querySelectorAll(".submenu").forEach((submenu) => {
@@ -164,26 +197,6 @@ document.querySelectorAll(".submenu").forEach((submenu) => {
         item.classList.remove("year-open");
       });
     });
-  }
-});
-
-
-/* ───────── paintings: 큰 작품 줄 비율 맞추기 ─────────
-   한 줄에 사진이 여러 장일 때, 사진의 가로/세로 비율대로 폭을 나눠서
-   높이가 같아지게 해요. 직접 정하고 싶으면 figure에 style="--ratio: 1.5"를 넣으세요. */
-document.querySelectorAll(".feature-row img").forEach((img) => {
-  const figure = img.closest("figure");
-
-  const applyRatio = () => {
-    if (!figure.style.getPropertyValue("--ratio") && img.naturalHeight) {
-      figure.style.setProperty("--ratio", img.naturalWidth / img.naturalHeight);
-    }
-  };
-
-  if (img.complete) {
-    applyRatio();
-  } else {
-    img.addEventListener("load", applyRatio);
   }
 });
 
@@ -282,12 +295,12 @@ document.querySelectorAll(".painting-scroll").forEach((box) => {
 });
 
 
-/* ───────── 작은 작품·전시 미리보기: 잘라낼 위치를 px로 정하기 ─────────
-   사진을 4:5(작품) 또는 3:2(전시)로 자를 때 어느 부분을 보여줄지 정해요.
+/* ───────── 전시 미리보기: 잘라낼 위치를 px로 정하기 ─────────
+   사진을 3:2(전시)로 자를 때 어느 부분을 보여줄지 정해요.
    style="--crop-x: 120; --crop-y: 0;" 처럼 쓰면, 원본 사진 기준 120px 지점부터 잘라서 보여줘요.
    (가로로 긴 사진은 --crop-x, 세로로 긴 사진은 --crop-y가 효과 있어요. 50%처럼 퍼센트도 돼요.
     안 쓰면 가운데예요.) */
-const cropImages = document.querySelectorAll(".work img, .exhibition-thumb img");
+const cropImages = document.querySelectorAll(".exhibition-thumb img");
 
 function applyCrop(img) {
   const style = getComputedStyle(img);
